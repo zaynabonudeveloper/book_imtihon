@@ -1,0 +1,21 @@
+{% extends "book/base.html" %}
+
+{% block title %} Forma {% endblock %}
+
+{% block content %}
+
+<h2>Kitob formasi</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button class="btn btn-success">
+        Saqlash
+    </button>
+
+</form>
+
+{% endblock %}

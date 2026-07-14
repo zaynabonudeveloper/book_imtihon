@@ -1,0 +1,30 @@
+{% extends "book/base.html" %}
+
+{% block title %} Kitoblar {% endblock %}
+
+{% block content %}
+
+<h2>Kitoblar ro'yxati</h2>
+
+{% for book in books %}
+
+<div class="card mb-3 p-3">
+
+    <h4>
+        <a href="{% url 'book_detail' book.pk %}">
+            {{ book.title }}
+        </a>
+    </h4>
+
+    <p>Muallif: {{ book.author }}</p>
+    <p>Narx: {{ book.price }}</p>
+
+</div>
+
+{% empty %}
+
+<p>Kitob yo'q</p>
+
+{% endfor %}
+
+{% endblock %}

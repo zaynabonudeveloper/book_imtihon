@@ -1,0 +1,33 @@
+{% extends "book/base.html" %}
+
+{% block title %} {{ book.title }} {% endblock %}
+
+{% block content %}
+
+<h2>{{ book.title }}</h2>
+
+<p>Muallif: {{ book.author }}</p>
+
+<p>{{ book.description }}</p>
+
+<p>Narx: {{ book.price }}</p>
+
+<p>Sahifa: {{ book.pages }}</p>
+
+{% if book.cover %}
+<img src="{{ book.cover.url }}" width="200">
+{% endif %}
+
+<br><br>
+
+<a class="btn btn-warning"
+href="{% url 'book_update' book.pk %}">
+Tahrirlash
+</a>
+
+<a class="btn btn-danger"
+href="{% url 'book_delete' book.pk %}">
+O'chirish
+</a>
+
+{% endblock %}

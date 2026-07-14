@@ -1,0 +1,24 @@
+{% extends "book/base.html" %}
+
+{% block title %} O'chirish {% endblock %}
+
+{% block content %}
+
+<h3> {{ book.title }} o'chirilsinmi? </h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button class="btn btn-danger">
+        Ha, o'chirish
+    </button>
+
+    <a href="{% url 'book_list' %}"
+       class="btn btn-secondary">
+        Bekor qilish
+    </a>
+
+</form>
+
+{% endblock %}
